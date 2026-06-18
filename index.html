@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini-libreria — Settimana VII Giorno I</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-row">
+        <div class="header-left">
+          <h1>La mia libreria (<span id="contatore">0</span>)</h1>
+          <p>Aggiungi i tuoi libri e segnali come letti.</p>
+        </div>
+        <div id="auth-box" class="auth-box"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="profilo-section" class="profilo-section" hidden>
+        <h2>Il tuo profilo</h2>
+        <div id="profilo" class="profilo"></div>
+      </section>
+
+      <section class="cerca-section">
+        <h2>Cerca</h2>
+        <div class="campo">
+          <label for="cerca">Cerca un libro online</label>
+          <input type="text" id="cerca" placeholder="es. harari, tolkien..." />
+        </div>
+        <div id="spinner" class="spinner" hidden>Caricamento in corso...</div>
+        <div id="errore" class="alert alert-danger" hidden></div>
+        <ul id="risultati" class="risultati"></ul>
+      </section>
+
+      <section class="form-section">
+        <h2>Aggiungi un libro</h2>
+        <form id="aggiungi-libro" class="form">
+          <div class="campo">
+            <label for="titolo">Titolo</label>
+            <input type="text" id="titolo" required />
+          </div>
+          <div class="campo">
+            <label for="autore">Autore</label>
+            <input type="text" id="autore" required />
+          </div>
+          <div class="campo">
+            <label for="anno">Anno</label>
+            <input type="number" id="anno" required />
+          </div>
+          <div class="campo">
+            <label for="formato">Formato</label>
+            <select id="formato" required>
+              <option value="cartaceo">Cartaceo</option>
+              <option value="digitale">Digitale</option>
+              <option value="audio">Audio</option>
+            </select>
+          </div>
+          <div class="campo campo-condizionale" id="campo-dimensione" hidden>
+            <label for="dimensioneMb">Dimensione MB</label>
+            <input type="number" id="dimensioneMb" step="0.1" />
+          </div>
+          <div class="campo campo-condizionale" id="campo-durata" hidden>
+            <label for="durataMinuti">Durata (minuti)</label>
+            <input type="number" id="durataMinuti" />
+          </div>
+          <button type="submit" class="btn-primary">Aggiungi</button>
+        </form>
+      </section>
+
+      <section class="lista-section">
+        <div class="lista-header">
+          <h2>I tuoi libri</h2>
+          <button id="svuota-tutto" class="btn-svuota">Svuota Tutto</button>
+        </div>
+        <p class="info-storage">
+          I libri vengono salvati nel localStorage e sopravvivono al refresh
+        </p>
+        <ul id="lista-libri"></ul>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="libreria.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
